@@ -1,34 +1,520 @@
-/* Academic Profile Starter — original, editable design */
-:root { --ink: #182b48; --muted:#5b6880; --accent:#255dc6; --wash:#f5f8fc; --line:#e3eaf3; }
-* { box-sizing:border-box; }
-body { font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--wash); color:var(--ink); }
-a { color:var(--accent); }
-a:hover { color:#143b80; }
-.site-header { background:white; border-bottom:1px solid var(--line); }
-.masthead { display:flex; align-items:center; gap:1.1rem; padding:1.75rem 0 1.15rem; }
-.avatar { width:100px; height:100px; border:3px solid #d9e7ff; border-radius:50%; object-fit:cover; background:#e8effb; display:grid; place-items:center; color:var(--accent); font-weight:800; font-size:2.3rem; flex:0 0 auto; overflow:hidden; }
-.avatar img { width:100%; height:100%; object-fit:cover; }
-.site-title { font-size:clamp(1.55rem,3.6vw,2.1rem); letter-spacing:-.04em; font-weight:750; margin:0 0 .25rem; }
-.site-subtitle,.site-org,.site-email { margin:0; line-height:1.6; color:var(--muted); font-size:.96rem; }
-.site-nav { display:flex; align-items:center; flex-wrap:wrap; gap:.3rem; padding-bottom:1rem; }
-.site-nav a { text-decoration:none; color:#46556e; font-weight:600; padding:.48rem .7rem; border-radius:.6rem; font-size:.9rem; }
-.site-nav a:hover { background:#f0f5fc; color:var(--accent); }
-.site-nav a.active { background:#e8efff; color:var(--accent); }
-main { padding-top:2.1rem; padding-bottom:3rem; }
-.panel { background:white; border:1px solid var(--line); border-radius:1rem; padding:clamp(1.2rem,3vw,2rem); box-shadow:0 10px 28px rgba(32,64,110,.045); margin-bottom:1.25rem; }
-.panel h1,.panel h2 { font-size:1.42rem; font-weight:750; letter-spacing:-.025em; margin-bottom:1rem; }
-.panel p { line-height:1.8; }
-.eyebrow { font-size:.75rem; font-weight:750; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); margin-bottom:.6rem; }
-.kicker { font-size:clamp(1.35rem,3vw,1.9rem); font-weight:750; line-height:1.25; margin-bottom:1rem; }
-.muted { color:var(--muted); }
-.pill { display:inline-block; background:#eef4ff; color:#194e9d; border-radius:100px; font-size:.84rem; font-weight:600; padding:.35rem .75rem; margin:.18rem .18rem .18rem 0; }
-.entry { border-bottom:1px solid var(--line); padding:1.05rem 0; }
-.entry:first-child { padding-top:0; }
-.entry:last-child { border-bottom:0; padding-bottom:0; }
-.entry h3 { font-size:1.02rem; font-weight:700; line-height:1.5; margin:0 0 .25rem; }
-.entry p { margin-bottom:.35rem; }
-.date { color:var(--accent); font-weight:650; font-size:.86rem; }
-.btn-accent { background:var(--accent); color:white; padding:.62rem 1rem; font-weight:650; text-decoration:none; border-radius:.55rem; display:inline-block; }
-.btn-accent:hover { background:#17479c; color:white; }
-.footer { border-top:1px solid var(--line); background:white; padding:1.4rem 0; color:var(--muted); font-size:.9rem; }
-@media (max-width: 576px) { .masthead {align-items:flex-start;} .avatar {width:72px;height:72px;font-size:1.55rem;} .site-nav {gap:.1rem;} .site-nav a {padding:.42rem .52rem;font-size:.85rem;} }
+
+/* Academic Profile — Refined Academic Design */
+
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap');
+
+/* Academic colour palette */
+
+:root {
+    --ink: #17324d;
+    --text: #273444;
+    --muted: #596575;
+    --accent: #28666e;
+    --accent-dark: #174b52;
+    --gold: #b08d57;
+    --wash: #f7f8fa;
+    --line: #dfe5eb;
+    --white: #ffffff;
+    --accent-light: #eaf3f3;
+
+    --font-heading: 'Lora', Georgia, serif;
+    --font-body: 'Source Sans 3', 'Segoe UI', Arial, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    font-weight: 400;
+    line-height: 1.75;
+    background: var(--wash);
+    color: var(--text);
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+    max-width: 1100px;
+}
+
+/* Links */
+
+a {
+    color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+a:hover {
+    color: var(--accent-dark);
+}
+
+a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+/* Website header */
+
+.site-header {
+    background: var(--white);
+    border-top: 4px solid var(--ink);
+    border-bottom: 1px solid var(--line);
+}
+
+.masthead {
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+    padding: 2rem 0 1.5rem;
+}
+
+.profile-details {
+    min-width: 0;
+}
+
+/* Profile photograph */
+
+.avatar {
+    width: 112px;
+    height: 112px;
+    border: 3px solid var(--gold);
+    border-radius: 50%;
+    background: var(--accent-light);
+    display: grid;
+    place-items: center;
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 2.3rem;
+    flex: 0 0 auto;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(23, 50, 77, 0.08);
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Academic identity */
+
+.site-title {
+    font-family: var(--font-heading);
+    font-size: clamp(1.75rem, 3.6vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.015em;
+    color: var(--ink);
+    margin: 0 0 0.45rem;
+}
+
+.site-subtitle {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--accent-dark);
+    line-height: 1.6;
+    margin: 0;
+}
+
+.site-org,
+.site-email {
+    font-size: 0.98rem;
+    line-height: 1.65;
+    color: var(--muted);
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.site-email {
+    margin-top: 0.25rem;
+}
+
+.site-email a {
+    text-decoration: none;
+}
+
+.site-email a:hover {
+    text-decoration: underline;
+}
+
+.email-divider {
+    color: var(--gold);
+    padding: 0 0.25rem;
+}
+
+/* Main navigation */
+
+.site-nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0.6rem 0 0.9rem;
+    border-top: 1px solid var(--line);
+}
+
+.site-nav a {
+    text-decoration: none;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 0.5rem 0.95rem;
+    border-radius: 4px;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.site-nav a:hover {
+    background: var(--accent-light);
+    color: var(--accent-dark);
+}
+
+.site-nav a.active,
+.site-nav a[aria-current="page"] {
+    background: var(--accent-light);
+    color: var(--accent-dark);
+    border-bottom-color: var(--accent);
+    font-weight: 700;
+}
+
+/* Main content */
+
+main {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+    flex: 1;
+}
+
+.panel {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: clamp(1.3rem, 3vw, 2.2rem);
+    box-shadow: 0 4px 16px rgba(23, 50, 77, 0.035);
+    margin-bottom: 1.25rem;
+}
+
+/* Academic headings */
+
+.panel h1,
+.panel h2 {
+    font-family: var(--font-heading);
+    font-size: 1.625rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.panel h1:not(.visually-hidden)::after,
+.panel h2::after {
+    content: "";
+    display: block;
+    width: 45px;
+    height: 3px;
+    background: var(--gold);
+    position: relative;
+    top: 0.72rem;
+}
+
+.panel p {
+    font-size: 1.0625rem;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+}
+
+.panel strong {
+    font-weight: 700;
+}
+
+/* Supporting text */
+
+.eyebrow {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+}
+
+.kicker {
+    font-family: var(--font-heading);
+    font-size: clamp(1.35rem, 3vw, 1.9rem);
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--ink);
+    margin-bottom: 1rem;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+/* Research interests and keywords */
+
+.pill {
+    display: inline-block;
+    background: var(--accent-light);
+    color: var(--accent-dark);
+    border: 1px solid #d4e5e5;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 0.35rem 0.75rem;
+    margin: 0.18rem 0.18rem 0.18rem 0;
+}
+
+/* Publications */
+
+.publication-titles p {
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    margin-bottom: 1.15rem;
+}
+
+.publication-titles strong {
+    color: var(--ink);
+    font-weight: 700;
+}
+
+.publication-titles em {
+    color: var(--muted);
+}
+
+.publication-titles a {
+    color: var(--accent);
+    font-weight: 600;
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.publication-titles a:hover {
+    text-decoration: underline;
+}
+
+/* Presentations, awards and scholarships */
+
+.entry {
+    border-bottom: 1px solid var(--line);
+    padding: 1.25rem 0;
+}
+
+.entry:first-child {
+    padding-top: 0;
+}
+
+.entry:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.entry h3 {
+    font-family: var(--font-body);
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.55;
+    color: var(--ink);
+    margin: 0.35rem 0 0.5rem;
+}
+
+.entry p {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    margin-bottom: 0.4rem;
+}
+
+.entry a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.entry a:hover {
+    text-decoration: underline;
+}
+
+/* Dates */
+
+.date {
+    color: var(--accent-dark);
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.025em;
+    margin-bottom: 0.25rem;
+}
+
+/* Professional experience */
+
+.course-list {
+    padding-left: 1.4rem;
+    margin-bottom: 0;
+}
+
+.course-list li {
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    margin-bottom: 0.85rem;
+    padding-left: 0.2rem;
+}
+
+.course-list li:last-child {
+    margin-bottom: 0;
+}
+
+.course-list li::marker {
+    color: var(--accent);
+}
+
+/* Buttons */
+
+.btn-accent {
+    background: var(--accent);
+    color: var(--white);
+    padding: 0.65rem 1.1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 5px;
+    display: inline-block;
+    transition: background-color 0.2s ease;
+}
+
+.btn-accent:hover {
+    background: var(--accent-dark);
+    color: var(--white);
+}
+
+/* Footer */
+
+.footer {
+    border-top: 1px solid var(--line);
+    background: var(--white);
+    padding: 1.3rem 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+/* Tablet responsiveness */
+
+@media (max-width: 768px) {
+    .masthead {
+        gap: 1.2rem;
+        padding: 1.5rem 0 1.25rem;
+    }
+
+    .avatar {
+        width: 90px;
+        height: 90px;
+    }
+
+    .site-title {
+        font-size: 1.8rem;
+    }
+
+    .site-nav a {
+        padding: 0.45rem 0.7rem;
+        font-size: 0.95rem;
+    }
+
+    main {
+        padding-top: 1.5rem;
+        padding-bottom: 2rem;
+    }
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 576px) {
+    .masthead {
+        align-items: flex-start;
+        gap: 0.85rem;
+        padding: 1.25rem 0;
+    }
+
+    .avatar {
+        width: 72px;
+        height: 72px;
+        font-size: 1.55rem;
+        border-width: 2px;
+    }
+
+    .site-title {
+        font-size: 1.4rem;
+        letter-spacing: 0;
+    }
+
+    .site-subtitle {
+        font-size: 1rem;
+    }
+
+    .site-org,
+    .site-email {
+        font-size: 0.9rem;
+    }
+
+    .site-nav {
+        gap: 0.2rem;
+        padding-top: 0.55rem;
+        padding-bottom: 0.75rem;
+    }
+
+    .site-nav a {
+        padding: 0.4rem 0.6rem;
+        font-size: 0.92rem;
+    }
+
+    .panel {
+        padding: 1.25rem;
+    }
+
+    .panel h1,
+    .panel h2 {
+        font-size: 1.4rem;
+    }
+
+    .entry h3 {
+        font-size: 1.08rem;
+    }
+
+    .panel p,
+    .entry p,
+    .publication-titles p,
+    .course-list li {
+        font-size: 1rem;
+    }
+
+    .footer {
+        font-size: 0.85rem;
+    }
+}
+
+/* Accessibility: reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
+}
